@@ -1,8 +1,6 @@
 package trees;
 
-import trees.BinaryTree.Node;
-
-public class BinaryTreeMain {
+public class Misc {
 
 	public static void main(String[] args) {
 

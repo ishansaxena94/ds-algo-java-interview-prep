@@ -5,7 +5,7 @@ public class Easy
     public static void main(String[] args)
     {
         // ---------------------------------------------------------------------------------------
-        // ***** HARD *****
+        // ***** EASY LEVEL DIFFICULTY *****
 
         System.out.println("\n***** EASY *****");
 
@@ -17,7 +17,7 @@ public class Easy
         tree.root.left.left = new BinaryTree.Node(4);
         tree.root.left.right = new BinaryTree.Node(5);
 
-        // Function Call
+        // Diameter of a Binary Tree
         System.out.println(
                 "1. The diameter of given binary tree is : "
                 + tree.diameter());

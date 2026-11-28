@@ -5,7 +5,7 @@ public class Medium
     public static void main(String[] args)
     {
         // ---------------------------------------------------------------------------------------
-        // ***** MEDIUM *****
+        // ***** MEDIUM  LEVEL DIFFICULTY *****
 
         System.out.println("\n***** MEDIUM *****");
 

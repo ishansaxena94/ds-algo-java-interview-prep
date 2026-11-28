@@ -1,6 +1,6 @@
 package arrays;
 
-public class StockBuyAndSell {
+public class StockBuyAndSellMultipleTxn {
 
 	static void maximizeProfit(int arr[]) {
 

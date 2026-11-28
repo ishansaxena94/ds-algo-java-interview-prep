@@ -1,22 +1,13 @@
 package trees;
 
-import java.util.LinkedList;
-import java.util.Map;
-import java.util.Queue;
-import java.util.Stack;
-import java.util.TreeMap;
+import java.util.*;
 
+// Interview Style V2 - Separate the calling and logic class
 public class BinaryTree {
 
 	static class Node {
 		int data;
 		public Node left, right;
-
-		Node() {
-			data = 0;
-			left = null;
-			right = null;
-		}
 
 		Node(int d) {
 			this.data = d;
@@ -42,6 +33,17 @@ public class BinaryTree {
 		public Pair(int height, int val) {
 			this.height = height;
 			this.val = val;
+		}
+
+	}
+
+	private class NodePair {
+		int hd;
+		Node node;
+
+		public NodePair(int hd, Node node) {
+			this.hd = hd;
+			this.node = node;
 		}
 
 	}
@@ -133,7 +135,7 @@ public class BinaryTree {
 		inorderUtil(root);
 	}
 
-	void printInorderItervative() {
+	void printInorderIterative() {
 
 		if (null == root)
 			return;
@@ -172,7 +174,8 @@ public class BinaryTree {
 		postorderUtil(root);
 	}
 
-	void printPostorderItervative() {
+	void printPostorderIteravtive() {
+		// TODO
 	}
 
 	// 4. Level Order
@@ -181,14 +184,14 @@ public class BinaryTree {
 		if (null == root)
 			return;
 
-		Queue<Node> q = new LinkedList<>();
+		List<Node> q = new LinkedList<>();
 
 		q.add(root);
 		Node node;
 
 		while (!q.isEmpty()) {
 
-			node = q.remove();
+			node = q.removeFirst();
 
 			System.out.print(node.data + " ");
 
@@ -227,8 +230,8 @@ public class BinaryTree {
 		if(root == null)
 			return;
 
-		// Create an empty queue for level order tarversal
-		Queue<Node> q =new LinkedList<>();
+		// Create an empty queue for level order traversal
+		List<Node> q =new LinkedList<>();
 
 		// Enqueue Root and initialize height
 		q.add(root);
@@ -245,7 +248,7 @@ public class BinaryTree {
 			// Enqueue all nodes of next level
 			while(nodeCount > 0)
 			{
-				Node node = q.remove();
+				Node node = q.removeFirst();
 				System.out.print(node.data + " ");
 
 				if(node.left != null)
@@ -263,7 +266,7 @@ public class BinaryTree {
 	// NB:Other types of traversals like boundary, zig-zag etc are in medium section
 
 	// ---------------------------------------------------------------------------------------
-	// ***** VIEWS *****
+	// ***** VIEWS (RECURSIVE + ITERATIVE) *****
 
 	// 1. Left View
 	private void leftViewUtil(Node node, int curLevel) {
@@ -283,6 +286,40 @@ public class BinaryTree {
 	void printLeftView() {
 		maxLevel = 0;
 		leftViewUtil(root, 1);
+	}
+
+	void printLeftViewIterative() {
+		if (null == root) {
+			return;
+		}
+
+		Node cur;
+		List<Integer> result = new ArrayList<>();
+		List<Node> queue = new LinkedList<>();
+		queue.add(root);
+
+		while (!queue.isEmpty()) {
+
+			int width = queue.size();
+			for(int i = 0; i < width; i++) {
+
+				cur = queue.removeFirst();
+
+				if (i == 0) {
+					result.add(cur.data);
+				}
+
+				if(cur.left != null) {
+					queue.add(cur.left);
+				}
+
+				if (cur.right != null) {
+					queue.add(cur.right);
+				}
+			}
+		}
+
+		printIntList(result);
 	}
 
 	// 2. Right View
@@ -305,6 +342,40 @@ public class BinaryTree {
 		rightViewUtil(root, 1);
 	}
 
+	void printRightViewIterative() {
+		if (root == null) {
+			return;
+		}
+
+		Node cur;
+		List<Integer> result = new LinkedList<>();
+		List<Node> queue = new LinkedList<>();
+		queue.add(root);
+
+		while (!queue.isEmpty()) {
+
+			int width = queue.size();
+
+			for (int i = 0; i < width; i++) {
+
+				cur = queue.removeFirst();
+				if (i == 0) {
+					result.add(cur.data);
+				}
+
+				if (cur.right != null) {
+					queue.add(cur.right);
+				}
+
+				if (cur.left != null) {
+					queue.add(cur.left);
+				}
+			}
+		}
+
+		printIntList(result);
+	}
+
 	// 3. Top View
 	private void topViewUtil(Node node, TreeMap<Integer, Pair> map, int hd, int curLevel) { // hd = horizontal distance
 
@@ -313,7 +384,8 @@ public class BinaryTree {
 
 		if (null == map.get(hd)) {
 			map.put(hd, new Pair(curLevel, node.data));
-		} else if (map.get(hd).height > curLevel) { // replace with less height(top) element with same hd
+		} else if (map.get(hd).height > curLevel) { // replace with less height(top) element with same hd.
+			// Example: Left subtree is traversed first but right subtree is elements at upper level
 			map.replace(hd, new Pair(curLevel, node.data));
 		}
 
@@ -332,6 +404,33 @@ public class BinaryTree {
 		for (Map.Entry<Integer, Pair> ele : map.entrySet()) {
 			System.out.print(ele.getValue().val + " ");
 		}
+	}
+
+	void printTopViewIterative() {
+		if (null == root) {
+			return;
+		}
+
+		List<NodePair> queue = new LinkedList<>();
+		Map<Integer, Integer> map = new TreeMap<>();
+		queue.add(new NodePair(0, root));
+
+		NodePair cur;
+		while (!queue.isEmpty()) {
+			cur = queue.removeFirst();
+			map.putIfAbsent(cur.hd, cur.node.data);
+
+			if (cur.node.left != null) {
+				queue.add(new NodePair(cur.hd - 1, cur.node.left));
+			}
+
+			if (cur.node.right != null) {
+				queue.add(new NodePair(cur.hd + 1, cur.node.right));
+			}
+		}
+
+		System.out.println("Print Top View Iterative: ");
+		map.forEach((key, value) -> System.out.print(value + " "));
 	}
 
 	// 4. Bottom View
@@ -362,6 +461,32 @@ public class BinaryTree {
 		}
 	}
 
+	void printBottomViewIterative() {
+		if (null == root) {
+			return;
+		}
+
+		Map<Integer, Integer> map = new TreeMap<>();
+		List<NodePair> queue = new LinkedList<>();
+		NodePair cur;
+		queue.add(new NodePair(0, root));
+
+		while (!queue.isEmpty()) {
+			cur = queue.removeFirst();
+			map.put(cur.hd, cur.node.data);
+
+			if (cur.node.left != null) {
+				queue.add(new NodePair(cur.hd - 1, cur.node.left));
+			}
+			if (cur.node.right != null) {
+				queue.add(new NodePair(cur.hd + 1, cur.node.right));
+			}
+		}
+
+		System.out.println("Print Bottom View Iterative: ");
+		map.forEach((key, value) -> System.out.print(value + " "));
+	}
+
 	// ---------------------------------------------------------------------------------------
 	// ***** EASY *****
 
@@ -388,18 +513,18 @@ public class BinaryTree {
 			return 0;
 
 		/* get the height of left and right sub trees */
-		int lheight = heightUtil(root.left);
-		int rheight = heightUtil(root.right);
+		int lHeight = heightUtil(root.left);
+		int rHeight = heightUtil(root.right);
 
 		/* get the diameter of left and right subtrees */
-		int ldiameter = diameterUtil(root.left);
-		int rdiameter = diameterUtil(root.right);
+		int lDiameter = diameterUtil(root.left);
+		int rDiameter = diameterUtil(root.right);
 
 		/*
 		 * Return max of following three 1) Diameter of left subtree 2) Diameter of
 		 * right subtree 3) Height of left subtree + height of right subtree + 1
 		 */
-		return Math.max(lheight + rheight + 1, Math.max(ldiameter, rdiameter));
+		return Math.max(lHeight + rHeight + 1, Math.max(lDiameter, rDiameter));
 	}
 
 	public int diameterUtil2(Node root){
@@ -694,13 +819,17 @@ public class BinaryTree {
 	// 4. Burning Tree
 
 	// ---------------------------------------------------------------------------------------
-	// ***** CONSTRUCTION *****
+	// ***** UTILS *****
+	private void printIntList(List<Integer> result) {
+		System.out.print("Printing Int List: ");
+		result.forEach(integer -> System.out.print(integer + " "));
+		System.out.println();
+	}
 
-	// 1. Construct a complete binary tree from given array in level order fashion
+	private void printNodeList(List<Node> result) {
+		System.out.print("Printing Node List: ");
+		result.forEach(node -> System.out.print(node.data + " "));
+		System.out.println();
+	}
 
-	// 2. Construct BT from Preorder and Inorder - Easier
-
-	// 3. Construct BT from Inorder and Postorder
-
-	// 4. Construct BT from Preorder and Postorder
 }

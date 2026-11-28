@@ -15,31 +15,34 @@ public class Traversals
         tree.root.left.left = new BinaryTree.Node(4);
         tree.root.left.right = new BinaryTree.Node(5);
 
+        // PreOrder Traversal
         System.out.println("Preorder traversal of binary tree is ");
-        tree.printPreorder();
+        tree.printPreorder(); // Recursive
         System.out.println();
-        tree.printPreorderIterative();
+        tree.printPreorderIterative(); // Iterative
 
+        // InOrder Traversal
         System.out.println("\nInorder traversal of binary tree is ");
-        tree.printInorder();
+        tree.printInorder();  // Recursive
         System.out.println();
-        tree.printInorderItervative();
+        tree.printInorderIterative(); // Iterative
 
+        // PostOder Traversal
         System.out.println("\nPostorder traversal of binary tree is ");
-        tree.printPostorder();
+        tree.printPostorder(); // Recursive
         System.out.println();
-        tree.printPostorderItervative();
+        tree.printPostorderIteravtive(); // Iterative
 
         // Level order
-        BinaryTree tree_level = new BinaryTree();
-        tree_level.root = new BinaryTree.Node(1);
-        tree_level.root.left = new BinaryTree.Node(2);
-        tree_level.root.right = new BinaryTree.Node(3);
-        tree_level.root.left.left = new BinaryTree.Node(4);
-        tree_level.root.left.right = new BinaryTree.Node(5);
+        BinaryTree treeLevel = new BinaryTree();
+        treeLevel.root = new BinaryTree.Node(1);
+        treeLevel.root.left = new BinaryTree.Node(2);
+        treeLevel.root.right = new BinaryTree.Node(3);
+        treeLevel.root.left.left = new BinaryTree.Node(4);
+        treeLevel.root.left.right = new BinaryTree.Node(5);
 
         System.out.println("\nLevel order traversal of binary tree is - ");
-        tree_level.printLevelOrder();
+        treeLevel.printLevelOrder();
 
         BinaryTree treeGivenLevel = new BinaryTree();
         System.out.println();
@@ -54,8 +57,14 @@ public class Traversals
         treeGivenLevel.root.left.right = new BinaryTree.Node(5);
         treeGivenLevel.root.right.left = new BinaryTree.Node(8);
 
+        // Print Tree at given level N
         System.out.println("Nodes at given level 2: ");
         treeGivenLevel.printGivenLevel(2);
         System.out.println();
+
+        // Boundary
+        // Diagonal
+        // Zigzag
+
     }
 }

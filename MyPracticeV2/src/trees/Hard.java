@@ -5,7 +5,7 @@ public class Hard
     public static void main(String[] args)
     {
         // ---------------------------------------------------------------------------------------
-        // ***** HARD *****
+        // ***** HARD  LEVEL DIFFICULTY *****
 
         System.out.println("\n***** HARD *****");
 
